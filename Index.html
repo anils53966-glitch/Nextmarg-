@@ -105,3 +105,72 @@
       </p>
     </div>
   </section>
+  <main id="tools" class="max-w-5xl mx-auto px-4 -mt-16 relative z-10">
+    <div class="glass-card rounded-2xl border border-slate-200 overflow-hidden">
+      <div class="grid grid-cols-3 bg-slate-100 border-b border-slate-200 p-1.5 gap-1.5">
+        <button onclick="switchTab('job')" id="tab-job" class="py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition bg-royal text-white shadow">🎯 भर्ती पात्रता</button>
+        <button onclick="switchTab('scholarship')" id="tab-scholarship" class="py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-white">📑 छात्रवृत्ति & कागज़</button>
+        <button onclick="switchTab('exam')" id="tab-exam" class="py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-white">📚 RBSE & कॉलेज</button>
+      </div>
+
+      <div id="panel-job" class="p-5 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-royal">सरकारी भर्ती आयु एवं पात्रता कैलकुलेटर</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">अपनी जन्मतिथि और वर्ग चुनें—तुरंत जानें कि आप किन भर्तियों के लिए पात्र हैं।</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">जन्मतिथि (Date of Birth)</label>
+            <input type="date" id="job-dob" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">वर्ग एवं छूट श्रेणी चुनें</label>
+            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+              <label class="flex items-center gap-1.5 p-2.5 border rounded-xl cursor-pointer"><input type="radio" name="jcat" value="GEN" checked /> General</label>
+              <label class="flex items-center gap-1.5 p-2.5 border rounded-xl cursor-pointer"><input type="radio" name="jcat" value="OBC" /> OBC / EWS</label>
+              <label class="flex items-center gap-1.5 p-2.5 border rounded-xl cursor-pointer"><input type="radio" name="jcat" value="SCST" /> SC / ST</label>
+              <label class="flex items-center gap-1.5 p-2.5 border rounded-xl cursor-pointer"><input type="radio" name="jcat" value="FEM" /> महिला (Female)</label>
+            </div>
+          </div>
+        </div>
+        <button onclick="calculateJobEligibility()" class="mt-5 w-full sm:w-auto bg-saffron hover:bg-orange-700 text-white font-bold px-6 py-3 rounded-xl shadow transition text-sm">पात्रता चेक करें →</button>
+        <div id="job-result" class="hidden mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200"></div>
+      </div>
+
+      <div id="panel-scholarship" class="hidden p-5 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-royal">छात्रवृत्ति एवं ई-मित्र दस्तावेज़ चेकलिस्ट</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">ई-मित्र पर जाने से पहले अपनी श्रेणी चुनें और ज़रूरी कागज़ों की सटीक लिस्ट पाएं।</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="scat" value="SJMS" checked /> उत्तर मैट्रिक (SC/ST/OBC/EWS)</label>
+          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="scat" value="GIRL" /> कालीबाई / देवनारायण स्कूटी योजना</label>
+          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="scat" value="NSP" /> नेशनल स्कॉलरशिप (NSP)</label>
+        </div>
+        <button onclick="generateScholarshipChecklist()" class="mt-5 w-full sm:w-auto bg-saffron hover:bg-orange-700 text-white font-bold px-6 py-3 rounded-xl shadow transition text-sm">दस्तावेज़ लिस्ट तैयार करें →</button>
+        <div id="sch-result" class="hidden mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200"></div>
+      </div>
+
+      <div id="panel-exam" class="hidden p-5 sm:p-8">
+        <h2 class="text-lg sm:text-xl font-bold text-royal">RBSE बोर्ड एवं यूनिवर्सिटी परीक्षा स्मार्ट गाइड</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">अपना बोर्ड या विश्वविद्यालय चुनें—परीक्षा पैटर्न और अंक रणनीति पाएं।</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="eboard" value="RBSE" checked /> RBSE 10वीं / 12वीं बोर्ड</label>
+          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="eboard" value="MGSU" /> MGSU बीकानेर (BA/BSc/BCom)</label>
+          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="eboard" value="RU" /> RU जयपुर / अन्य यूनिवर्सिटी</label>
+        </div>
+        <button onclick="generateExamGuide()" class="mt-5 w-full sm:w-auto bg-saffron hover:bg-orange-700 text-white font-bold px-6 py-3 rounded-xl shadow transition text-sm">परीक्षा गाइड देखें →</button>
+        <div id="exam-result" class="hidden mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200"></div>
+      </div>
+
+      <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>📌 <strong>संदर्भ स्रोत:</strong> RPSC • RSSB • सामाजिक न्याय विभाग • RBSE अजमेर • राज्य विश्वविद्यालय</span>
+        <span>⚠️ अंतिम आवेदन से पूर्व आधिकारिक विज्ञप्ति अवश्य जाँचें</span>
+      </div>
+    </div>
+  </main>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org">
+  <url>
+    <loc>https://pages.dev</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
