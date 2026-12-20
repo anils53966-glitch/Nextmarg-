@@ -242,19 +242,22 @@
       </div>
     </div>
   </section>
-
-  <section id="help-desk" class="max-w-5xl mx-auto px-4 mt-8 mb-12">
+       <section id="help-desk" class="max-w-5xl mx-auto px-4 mt-8 mb-12">
     <div class="bg-royal text-white rounded-2xl p-6 sm:p-8 shadow-lg">
-      <h2 class="text-lg sm:text-xl font-bold mb-1">छात्र सहायता डेस्क (अपना सवाल पूछें)</h2>
-      <p class="text-xs sm:text-sm text-slate-300 mb-4">फॉर्म, छात्रवृत्ति या परीक्षा से जुड़ी कोई उलझन हो तो नीचे लिखें:</p>
+      <h2 class="text-lg sm:text-xl font-bold mb-1">छात्र सहायता डेस्क (सीधे सवाल पूछें)</h2>
+      <p class="text-xs sm:text-sm text-slate-300 mb-4">अपना नाम, ईमेल और सवाल लिखें—हमारी टीम आपके ईमेल पर सटीक समाधान भेजेगी:</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+        <input type="text" id="user-name" placeholder="आपका नाम (उदा. राहुल शर्मा)" class="rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none" />
+        <input type="email" id="user-email" placeholder="आपका ईमेल (जवाब पाने के लिए)" class="rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none" />
+      </div>
       <div class="flex flex-col sm:flex-row gap-3">
-        <input type="text" id="user-query" placeholder="उदाहरण: OBC जाति प्रमाण पत्र कितने साल तक मान्य होता है?" class="flex-1 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none" />
-        <button onclick="submitQuery()" class="bg-saffron hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl text-sm transition">सवाल भेजें</button>
+        <input type="text" id="user-query" placeholder="अपना सवाल यहाँ लिखें (उदा. OBC जाति प्रमाण पत्र या MGSU फॉर्म...)" class="flex-1 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none" />
+        <button onclick="submitQuery()" id="submit-btn" class="bg-saffron hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl text-sm transition">सवाल भेजें →</button>
       </div>
       <p id="query-feedback" class="hidden mt-3 text-xs font-semibold text-amber-300"></p>
     </div>
   </section>
-
+  
   <footer class="bg-royalDark text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800">
     <p>© 2026 <strong class="text-white">NextMarg</strong> • राजस्थान के छात्रों के लिए समर्पित डिजिटल पहल</p>
   </footer>
@@ -367,16 +370,23 @@
       var listItems = '';
       currentShareText = '*' + selected.title + ' — दस्तावेज़ सूची (NextMarg)*%0A%0A';
       for (var i = 0; i < selected.docs.length; i++) {
-        listItems += '<label class="flex items-start gap-2.5 p-2 rounded-lg bg-white border cursor-pointer hover:bg-slate-50"><input type="checkbox" class="mt-1 w-4 h-4 accent-emerald-600" /><span>' + selected.docs[i] + '</span></label>';
-        currentShareText += '✅ ' + selected.docs[i] + '%0A';
+        listItems += '<label class="flex items-start gap-2.5 p-2 rounded-lg bg-white border cursor-pointer hover:bg-slate-50"><input type="checkbox" data-doc="' + selected.docs[i] + '" class="doc-chk mt-1 w-4 h-4 accent-emerald-600" /><span>' + selected.docs[i] + '</span></label>';
       }
       currentShareText += '%0A🔗 पोर्टल लिंक: https://portal.nextmarg.workers.dev';
       resultBox.classList.remove('hidden');
       resultBox.innerHTML = '<div class="flex flex-wrap justify-between items-center gap-2 mb-3"><h3 class="font-bold text-royal text-sm sm:text-base">📋 ' + selected.title + '</h3><button onclick="shareOnWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm">📲 WhatsApp पर भेजें</button></div><div class="space-y-2 text-xs sm:text-sm text-slate-700">' + listItems + '</div>';
     }
     function shareOnWhatsApp() {
-      window.open('https://api.whatsapp.com/send?text=' + currentShareText, '_blank');
-    }
+  var boxes = document.querySelectorAll('#sch-result .doc-chk');
+  var title = document.querySelector('#sch-result h3').innerText;
+  var msg = '*' + title + ' (NextMarg)*%0A%0A';
+  for (var i = 0; i < boxes.length; i++) {
+    var status = boxes[i].checked ? '✅ [तैयार] ' : '⬜ [बाकी] ';
+    msg += status + boxes[i].getAttribute('data-doc') + '%0A';
+  }
+  msg += '%0A🔗 पोर्टल लिंक: https://portal.nextmarg.workers.dev';
+  window.open('https://api.whatsapp.com/send?text=' + msg, '_blank');
+}
 
     function generateExamGuide() {
       var board = document.querySelector('input[name="eboard"]:checked').value;
@@ -444,13 +454,52 @@
       res.innerHTML = '✅ अनुमानित प्रतिशत: <span class="text-base text-saffron">' + percStd + '%</span> (×9.5 नियम)<br><span class="text-[11px] font-normal text-slate-600">कुछ राज्य विश्वविद्यालयों के (SGPA - 0.75)×10 नियम से: ' + percUni + '%</span>';
     }
 
-    function submitQuery() {
+        function submitQuery() {
+      var name = document.getElementById('user-name').value.trim();
+      var email = document.getElementById('user-email').value.trim();
       var q = document.getElementById('user-query').value.trim();
       var fb = document.getElementById('query-feedback');
+      var btn = document.getElementById('submit-btn');
       fb.classList.remove('hidden');
-      if (!q) { fb.textContent = '⚠️ कृपया पहले अपना सवाल लिखें।'; return; }
-      fb.textContent = '✅ आपका सवाल दर्ज कर लिया गया है! ऊपर दिए गए टूल्स से आप तुरंत पात्रता और दस्तावेज़ भी जांच सकते हैं।';
-      document.getElementById('user-query').value = '';
+
+      if (!name || !email || !q) {
+        fb.textContent = '⚠️ कृपया अपना नाम, ईमेल और सवाल तीनों भरें।';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'भेजा जा रहा है...';
+      fb.textContent = '⏳ कृपया प्रतीक्षा करें, आपका सवाल भेजा जा रहा है...';
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: 'c831c2e3-d0b5-45b6-a8c0-168e43784f32',
+          subject: 'NextMarg पोर्टल पर नया छात्र सवाल: ' + name,
+          name: name,
+          email: email,
+          message: q
+        })
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(data) {
+        if (data.success) {
+          fb.textContent = '✅ धन्यवाद ' + name + '! आपका सवाल हमारी टीम को मिल गया है, जल्द ही आपके ईमेल पर जवाब भेजा जाएगा।';
+          document.getElementById('user-name').value = '';
+          document.getElementById('user-email').value = '';
+          document.getElementById('user-query').value = '';
+        } else {
+          fb.textContent = '❌ कुछ तकनीकी समस्या आई, कृपया थोड़ी देर बाद पुनः प्रयास करें।';
+        }
+      })
+      .catch(function() {
+        fb.textContent = '❌ इंटरनेट या नेटवर्क त्रुटि, कृपया पुनः प्रयास करें।';
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.textContent = 'सवाल भेजें →';
+      });
     }
   </script>
 </body>
