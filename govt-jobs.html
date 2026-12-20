@@ -278,7 +278,7 @@
       REET: {
         badge: 'माध्यमिक शिक्षा बोर्ड (RBSE) एवं RSSB',
         title: 'REET पात्रता परीक्षा एवं तृतीय श्रेणी अध्यापक भर्ती',
-        url: 'https://rajasthan.gov.in',
+        url: 'https://rajeduboard.rajasthan.gov.in',
         elig: [
           '<strong>REET Level-1 (कक्षा 1 से 5):</strong> 12वीं पास (50% अंक) + 2-वर्षीय प्रारंभिक शिक्षा डिप्लोमा (D.El.Ed / BSTC)।',
           '<strong>REET Level-2 (कक्षा 6 से 8):</strong> स्नातक (Graduation) + B.Ed डिग्री अनिवार्य।',
@@ -296,7 +296,7 @@
       PATWAR: {
         badge: 'राजस्थान कर्मचारी चयन बोर्ड (RSSB)',
         title: 'राजस्थान पटवारी एवं ग्राम विकास अधिकारी (VDO) भर्ती',
-        url: 'https://rajasthan.gov.in',
+        url: 'https://rssb.rajasthan.gov.in',
         elig: [
           '<strong>शैक्षणिक योग्यता:</strong> किसी भी मान्यता प्राप्त विश्वविद्यालय से स्नातक (Graduation) डिग्री + RSCIT या समकक्ष कंप्यूटर प्रमाण पत्र + स्नातक स्तर CET उत्तीर्ण।',
           '<strong>आयु सीमा:</strong> 18 से 40 वर्ष (आरक्षित वर्गों को नियमानुसार 5 से 10 वर्ष की छूट)।'
@@ -313,7 +313,7 @@
       POLICE: {
         badge: 'राजस्थान पुलिस मुख्यालय, जयपुर',
         title: 'राजस्थान पुलिस कांस्टेबल भर्ती परीक्षा',
-        url: 'https://rajasthan.gov.in',
+        url: 'https://police.rajasthan.gov.in',
         elig: [
           '<strong>शैक्षणिक योग्यता:</strong> जिला पुलिस/इंटेलिजेंस के लिए 12वीं पास तथा 12वीं स्तर CET उत्तीर्ण होना अनिवार्य है।',
           '<strong>शारीरिक मापदंड (PST/PET):</strong> पुरुष ऊंचाई न्यूनतम 168 सेमी, सीना 81–86 सेमी; महिला ऊंचाई न्यूनतम 152 सेमी। दौड़ (5 किमी) पास करना अनिवार्य।'
@@ -385,7 +385,7 @@
       document.getElementById('jexam-body').innerHTML = ul;
     }
 
-    function calcGovtAge() {
+        function calcGovtAge() {
       var dobVal = document.getElementById('gj-dob').value;
       var cutVal = document.getElementById('gj-cutoff').value;
       var res = document.getElementById('gj-age-res');
@@ -414,16 +414,44 @@
       var cat = document.getElementById('gj-cat').value;
       var relax = (cat === 'OBC' || cat === 'SCST') ? 5 : (cat === 'FEM' ? 10 : 0);
       var maxRaj = 40 + relax;
-      var rajOk = y < maxRaj || (y === maxRaj && m === 0 && d === 0);
-      res.innerHTML = '<div class="text-xs sm:text-sm space-y-2">' +
-        '<p class="font-extrabold text-royal">सटीक आयु: <span class="text-saffron text-base">' + y + ' वर्ष, ' + m + ' महीने, ' + d + ' दिन</span></p>' +
-        '<p class="font-bold ' + (y >= 18 && rajOk ? 'text-emerald-700' : 'text-amber-700') + '">' +
-        (y < 18 ? '⏳ न्यूनतम आयु 18 वर्ष होनी चाहिए—अभी आप BSTC / PTET और आगामी भर्तियों की तैयारी कर सकते हैं।' :
-        (rajOk ? '✅ आप राजस्थान राज्य भर्तियों (अधिकतम सीमा ' + maxRaj + ' वर्ष) के लिए आयु पात्रता रखते हैं।' : '⚠️ आपकी आयु राजस्थान भर्तियों की सामान्य अधिकतम सीमा (' + maxRaj + ' वर्ष) से अधिक है।')) +
-        '</p></div>';
+      var maxPolice = 23 + relax;
+      var maxSsc = (cat === 'SCST' ? 32 : (cat === 'OBC' ? 30 : 27));
+
+      var exactText = y + ' वर्ष, ' + m + ' महीने, ' + d + ' दिन';
+      if (y < 18) {
+        res.innerHTML = '<div class="text-xs sm:text-sm space-y-1.5">' +
+          '<p class="font-extrabold text-royal">सटीक आयु: <span class="text-saffron text-base">' + exactText + '</span></p>' +
+          '<p class="text-amber-800 font-bold">⏳ सरकारी नौकरियों के लिए न्यूनतम आयु 18 वर्ष होनी चाहिए। अभी आप <strong>BSTC (Pre D.El.Ed), PTET, NDA</strong> और <strong>आर्मी अग्निवीर (17.5 वर्ष)</strong> के लिए आवेदन कर सकते हैं।</p></div>';
+        return;
+      }
+
+      var rajList = [];
+      if (y <= maxPolice) rajList.push('राजस्थान पुलिस कांस्टेबल');
+      if (y <= maxRaj) {
+        rajList.push('CET (12वीं व स्नातक)', 'पटवारी व VDO', 'REET व अध्यापक भर्ती', 'LDC क्लर्क', 'पशु परिचर', 'RPSC RAS व 1st/2nd Grade');
+      }
+
+      var centralList = [];
+      if (y <= maxSsc) centralList.push('SSC CGL, CHSL, MTS, GD');
+      if (y <= (33 + (cat === 'SCST' ? 5 : (cat === 'OBC' ? 3 : 0)))) centralList.push('रेलवे NTPC, Group-D, ALP');
+      if (y <= (30 + (cat === 'SCST' ? 5 : (cat === 'OBC' ? 3 : 0)))) centralList.push('IBPS / SBI बैंक PO व क्लर्क');
+
+      var html = '<div class="text-xs sm:text-sm space-y-3">' +
+        '<div class="flex flex-wrap justify-between items-center border-b pb-2 gap-2">' +
+        '<span class="font-extrabold text-royal">सटीक आयु: <span class="text-saffron text-base">' + exactText + '</span></span>' +
+        '<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-royal font-bold text-xs">अधिकतम राज्य सीमा: ' + maxRaj + ' वर्ष</span></div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+        '<div class="p-3 rounded-xl bg-white border">' +
+        '<div class="font-bold ' + (rajList.length ? 'text-emerald-700' : 'text-red-600') + '">' + (rajList.length ? '✅ उपलब्ध राजस्थान राज्य भर्तियाँ:' : '❌ राजस्थान राज्य सामान्य आयु सीमा पार') + '</div>' +
+        '<p class="text-xs text-slate-600 mt-1">' + (rajList.length ? rajList.join(' • ') : 'केवल विशेष आरक्षित श्रेणियों (भूतपूर्व सैनिक/दिव्यांग) हेतु पात्र।') + '</p></div>' +
+        '<div class="p-3 rounded-xl bg-white border">' +
+        '<div class="font-bold ' + (centralList.length ? 'text-emerald-700' : 'text-amber-700') + '">' + (centralList.length ? '✅ उपलब्ध केंद्र सरकार भर्तियाँ:' : '⚠️ केंद्र सरकार मुख्य आयु सीमा पार') + '</div>' +
+        '<p class="text-xs text-slate-600 mt-1">' + (centralList.length ? centralList.join(' • ') : 'राज्य स्तरीय भर्तियों (40+ वर्ष सीमा) पर मुख्य रूप से ध्यान दें।') + '</p></div>' +
+        '</div></div>';
+      res.innerHTML = html;
     }
 
     window.addEventListener('DOMContentLoaded', function() { selectJobExam('CET'); });
-  </script>
+    </script>
 </body>
 </html>
