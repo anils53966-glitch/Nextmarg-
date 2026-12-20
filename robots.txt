@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pages.dev
+Sitemap: https://portal.nextmarg.workers.dev/sitemap.xml
+
