@@ -120,6 +120,7 @@
         <a href="#tools" class="hover:text-saffron">टूल्स</a>
         <a href="#faq" class="hover:text-saffron">गाइड & FAQ</a>
         <a href="#help-desk" class="bg-royal text-white px-3.5 py-2 rounded-lg hover:bg-saffron shadow-sm">सवाल पूछें</a>
+                <button onclick="document.getElementById('founder-modal').classList.remove('hidden')" title="About Founder — Anil Sharma" class="w-9 h-9 rounded-full bg-gradient-to-br from-royal to-saffron text-white font-extrabold text-xs flex items-center justify-center border-2 border-amber-400 shadow hover:scale-105 transition">AS</button>
       </nav>
     </div>
     <div class="h-1 w-full heritage-strip"></div>
@@ -325,7 +326,9 @@
   </section>
 
     <!-- Founder Profile, Spandan Nexus Entity Link & E-E-A-T Vision Section -->
-  <section id="about" class="max-w-5xl mx-auto px-4 mb-12 scroll-mt-20">
+  <div id="founder-modal" onclick="if(event.target===this)this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+  <div class="max-w-3xl w-full my-8 relative">
+    <button onclick="document.getElementById('founder-modal').classList.add('hidden')" class="absolute -top-3 -right-3 z-10 w-9 h-9 rounded-full bg-saffron text-white font-extrabold shadow-lg hover:bg-red-600">✕</button>
     <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-md">
       <!-- Top Accent Header -->
       <div class="bg-gradient-to-r from-royalDark via-royal to-blue-900 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2 border-b-2 border-goldAccent">
@@ -383,10 +386,15 @@
         </div>
       </div>
     </div>
-  </section>
+      </div>
+  </div>
 
-  <footer class="bg-royalDark text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800">
+
+      <footer class="bg-royalDark text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800 space-y-1.5">
     <p>© 2026 <strong class="text-white">NextMarg</strong> • राजस्थान के छात्रों के लिए समर्पित डिजिटल पहल</p>
+    <p class="text-[11px] text-slate-400">
+      Conceptualized & Built by <button onclick="document.getElementById('founder-modal').classList.remove('hidden')" class="text-amber-300 font-bold hover:underline">Anil Sharma</button> (Nokha, Bikaner) • Ecosystem: <a href="https://spandan-nexus-space.lovable.app/" target="_blank" rel="noopener noreferrer" class="text-saffron font-bold hover:underline">Spandan Nexus ↗</a>
+    </p>
   </footer>
 
     <script>
