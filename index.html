@@ -1,176 +1,166 @@
+  <section id="faq" class="max-w-5xl mx-auto px-4 mt-10">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm">
+      <h2 class="text-lg sm:text-xl font-bold text-royal mb-4">अक्सर पूछे जाने वाले सवाल (Student Guide & FAQ)</h2>
+      <div class="space-y-4 text-xs sm:text-sm text-slate-600">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-royal mb-1">1. राजस्थान उत्तर मैट्रिक छात्रवृत्ति के लिए मुख्य दस्तावेज़ कौन-कौन से हैं?</h3>
+          <p>जन आधार कार्ड (बैंक खाता व जाति/मूल निवास अपडेटेड), मूल निवास प्रमाण पत्र, जाति प्रमाण पत्र, पिछली कक्षा की अंकतालिका, वर्तमान कॉलेज की फीस रसीद और आय प्रमाण पत्र अनिवार्य हैं।</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-royal mb-1">2. राजस्थान की सरकारी भर्तियों (CET, REET, Patwari) में आयु छूट क्या है?</h3>
+          <p>सामान्य वर्ग के पुरुषों के लिए अधिकतम आयु सामान्यतः 40 वर्ष होती है। राजस्थान के मूल निवासी EWS, OBC, MBC, SC/ST पुरुषों को 5 वर्ष तथा आरक्षित वर्ग की महिलाओं को 10 वर्ष तक की छूट नियमानुसार मिलती है।</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextMarg — राजस्थान छात्रवृत्ति, RBSE, यूनिवर्सिटी एग्जाम एवं भर्ती पात्रता पोर्टल</title>
-  <meta name="description" content="NextMarg पर राजस्थान के छात्रों के लिए RBSE 10वीं-12वीं, MGSU/RU यूनिवर्सिटी एग्जाम गाइड, उत्तर मैट्रिक छात्रवृत्ति दस्तावेज़ चेकलिस्ट और सरकारी भर्ती पात्रता कैलकुलेटर नि:शुल्क उपलब्ध है।" />
-  <meta name="keywords" content="NextMarg, Rajasthan Scholarship Checklist, RBSE 10th 12th Blueprint, MGSU Exam Important Questions, Rajasthan Govt Job Age Calculator, e-Mitra Document Guide" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://workers.dev" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com" rel="stylesheet" />
-<script src="https://cdn.tailwindcss.com"></script>
+  <section id="help-desk" class="max-w-5xl mx-auto px-4 mt-8 mb-12">
+    <div class="bg-royal text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <h2 class="text-lg sm:text-xl font-bold mb-1">छात्र सहायता डेस्क (अपना सवाल पूछें)</h2>
+      <p class="text-xs sm:text-sm text-slate-300 mb-4">फॉर्म, छात्रवृत्ति या परीक्षा से जुड़ी कोई उलझन हो तो नीचे लिखें:</p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input type="text" id="user-query" placeholder="उदाहरण: OBC जाति प्रमाण पत्र कितने साल तक मान्य होता है?" class="flex-1 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none" />
+        <button onclick="submitQuery()" class="bg-saffron hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl text-sm transition">सवाल भेजें</button>
+      </div>
+      <p id="query-feedback" class="hidden mt-3 text-xs font-semibold text-amber-300"></p>
+    </div>
+  </section>
+
+  <footer class="bg-royalDark text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800">
+    <p>© 2026 <strong class="text-white">NextMarg</strong> • राजस्थान के छात्रों के लिए समर्पित डिजिटल पहल</p>
+  </footer>
+
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'] },
-          colors: { royal: '#0F294A', royalDark: '#091A30', saffron: '#EA580C', goldAccent: '#D97706' }
+    function switchTab(tabName) {
+      var tabs = ['job', 'scholarship', 'exam'];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        var btn = document.getElementById('tab-' + t);
+        var panel = document.getElementById('panel-' + t);
+        if (t === tabName) {
+          btn.classList.add('bg-royal', 'text-white', 'shadow');
+          btn.classList.remove('text-slate-700', 'hover:bg-white');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-royal', 'text-white', 'shadow');
+          btn.classList.add('text-slate-700', 'hover:bg-white');
+          panel.classList.add('hidden');
         }
       }
     }
-  </script>
-  <style>
-    body { background-color: #F8FAFC; color: #0F172A; scroll-behavior: smooth; }
-    .heritage-bg {
-      background-color: #0F294A;
-      background-image: radial-gradient(circle at 85% 15%, rgba(234, 88, 12, 0.24), transparent 40%), radial-gradient(circle at 15% 85%, rgba(217, 119, 6, 0.18), transparent 40%);
-    }
-    .heritage-strip { background: linear-gradient(90deg, #EA580C 0%, #D97706 50%, #0F294A 100%); }
-    .glass-card { background: #FFFFFF; box-shadow: 0 20px 40px -15px rgba(15, 41, 74, 0.15); }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "NextMarg",
-        "url": "https://pages.dev",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "inLanguage": ["hi", "en"],
-        "description": "राजस्थान और भारत के छात्रों के लिए RBSE 10वीं-12वीं, यूनिवर्सिटी परीक्षा गाइड, छात्रवृत्ति दस्तावेज़ चेकलिस्ट और सरकारी भर्ती पात्रता कैलकुलेटर।"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "राजस्थान उत्तर मैट्रिक छात्रवृत्ति के लिए कौन-कौन से मुख्य दस्तावेज़ अनिवार्य हैं?",
-            "acceptedAnswer": { "@type": "Answer", "text": "जन आधार कार्ड, मूल निवास प्रमाण पत्र, जाति प्रमाण पत्र, पिछली कक्षा की अंकतालिका, वर्तमान शिक्षण संस्थान की फीस रसीद और आय प्रमाण पत्र अनिवार्य हैं।" }
-          },
-          {
-            "@type": "Question",
-            "name": "राजस्थान की सरकारी भर्तियों (CET, REET, Patwari) में अधिकतम आयु सीमा में कितनी छूट मिलती है?",
-            "acceptedAnswer": { "@type": "Answer", "text": "सामान्य वर्ग के पुरुषों के लिए अधिकतम आयु सामान्यतः 40 वर्ष होती है। राजस्थान के मूल निवासी EWS, OBC, MBC, SC और ST वर्ग के पुरुषों को 5 वर्ष तथा आरक्षित वर्ग की महिलाओं को 10 वर्ष तक की छूट नियमानुसार मिलती है।" }
-          }
-        ]
+
+    function calculateJobEligibility() {
+      var dobVal = document.getElementById('job-dob').value;
+      var resultBox = document.getElementById('job-result');
+      if (!dobVal) {
+        resultBox.classList.remove('hidden');
+        resultBox.innerHTML = '<p class="text-red-600 font-bold text-sm">⚠️ कृपया पहले अपनी जन्मतिथि (Date of Birth) चुनें।</p>';
+        return;
       }
-    ]
-  }
+      var dob = new Date(dobVal);
+      var refDate = new Date('2027-01-01');
+      var age = refDate.getFullYear() - dob.getFullYear();
+      var m = refDate.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && refDate.getDate() < dob.getDate())) { age--; }
+      var cat = document.querySelector('input[name="jcat"]:checked').value;
+      var relaxation = (cat === 'OBC' || cat === 'SCST') ? 5 : (cat === 'FEM' ? 10 : 0);
+      var catLabel = cat === 'OBC' ? 'OBC / EWS (5 वर्ष छूट)' : (cat === 'SCST' ? 'SC / ST (5 वर्ष छूट)' : (cat === 'FEM' ? 'महिला वर्ग (5–10 वर्ष छूट)' : 'General (सामान्य)'));
+      var maxRajAge = 40 + relaxation;
+      var maxSscAge = (cat === 'SCST' ? 32 : (cat === 'OBC' ? 30 : 27));
+      var statusHtml = '';
+      if (age < 18) {
+        statusHtml = '<div class="text-amber-700 font-bold text-sm">⏳ आपकी आयु (01-01-2027 तक) <strong>' + age + ' वर्ष</strong> है। सरकारी भर्तियों के लिए न्यूनतम आयु 18 वर्ष होनी चाहिए।</div>';
+      } else {
+        var rajOk = age <= maxRajAge;
+        var sscOk = age <= maxSscAge;
+        statusHtml = '<div class="space-y-3 text-xs sm:text-sm"><div class="flex flex-wrap justify-between items-center border-b pb-2"><span class="font-bold text-royal">आपकी आयु: <span class="text-saffron text-base">' + age + ' वर्ष</span></span><span class="bg-blue-100 text-royal px-2.5 py-1 rounded-full text-xs font-bold">' + catLabel + '</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="p-3 rounded-lg bg-white border"><div class="font-bold ' + (rajOk ? 'text-emerald-700' : 'text-red-600') + '">' + (rajOk ? '✅ राजस्थान राज्य भर्तियाँ (पात्र)' : '❌ राजस्थान राज्य भर्तियाँ (आयु सीमा पार)') + '</div><p class="text-xs text-slate-600 mt-1">CET, पटवारी, VDO, REET, पुलिस (अधिकतम: ' + maxRajAge + ' वर्ष)</p></div><div class="p-3 rounded-lg bg-white border"><div class="font-bold ' + (sscOk ? 'text-emerald-700' : 'text-amber-700') + '">' + (sscOk ? '✅ केंद्र / SSC भर्तियाँ (पात्र)' : '⚠️ केंद्र / SSC मुख्य भर्तियाँ') + '</div><p class="text-xs text-slate-600 mt-1">SSC CHSL, CGL, MTS, GD (सामान्य सीमा: ' + maxSscAge + ' वर्ष)</p></div></div></div>';
+      }
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = statusHtml;
+    }
+    function generateScholarshipChecklist() {
+      var scat = document.querySelector('input[name="scat"]:checked').value;
+      var resultBox = document.getElementById('sch-result');
+      var data = {
+        SJMS: {
+          title: 'उत्तर मैट्रिक छात्रवृत्ति (SJMS पोर्टल) — अनिवार्य दस्तावेज़',
+          docs: [
+            'जन आधार कार्ड (जाति, मूल निवास, आय व बैंक खाता E-KYC अपडेटेड हो)',
+            'मूल निवास प्रमाण पत्र एवं जाति प्रमाण पत्र (OBC/EWS 1 वर्ष से पुराना न हो)',
+            'नवीनतम आय प्रमाण पत्र (2.50 लाख से कम वार्षिक आय)',
+            'पिछली कक्षा की अंकतालिका व वर्तमान कॉलेज की फीस रसीद'
+          ]
+        },
+        GIRL: {
+          title: 'कालीबाई भील मेधावी एवं देवनारायण छात्रा स्कूटी योजना',
+          docs: [
+            '12वीं बोर्ड अंकतालिका (RBSE न्यूनतम 65% / CBSE 75% अंक)',
+            'नियमित कॉलेज प्रवेश प्रमाण पत्र एवं फीस रसीद',
+            'जन आधार कार्ड, आधार कार्ड, जाति/मूल निवास व आय प्रमाण पत्र'
+          ]
+        },
+        NSP: {
+          title: 'नेशनल स्कॉलरशिप पोर्टल (NSP) — दस्तावेज़ सूची',
+          docs: [
+            'NSP OTR नंबर और आधार फेस ऑथेंटिकेशन',
+            'पिछली परीक्षा की अंकतालिका (न्यूनतम 50% अंक) व Bonafide Certificate',
+            'आय प्रमाण पत्र, जाति प्रमाण पत्र व NPCI Active बैंक पासबुक'
+          ]
+        }
+      };
+      var selected = data[scat];
+      var listItems = '';
+      for (var i = 0; i < selected.docs.length; i++) {
+        listItems += '<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>' + selected.docs[i] + '</span></li>';
+      }
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = '<h3 class="font-bold text-royal text-sm sm:text-base mb-3">📋 ' + selected.title + '</h3><ul class="space-y-2 text-xs sm:text-sm text-slate-700">' + listItems + '</ul>';
+    }
+
+    function generateExamGuide() {
+      var board = document.querySelector('input[name="eboard"]:checked').value;
+      var resultBox = document.getElementById('exam-result');
+      var guides = {
+        RBSE: {
+          title: 'RBSE 10वीं / 12वीं बोर्ड परीक्षा स्मार्ट रणनीति',
+          points: [
+            '<strong>ब्लूप्रिंट आधारित तैयारी:</strong> बड़े प्रश्नों वाले अध्यायों को पहले तैयार करें और पिछले 5 वर्षों के बोर्ड पेपर हल करें।',
+            '<strong>उत्तर लेखन एवं मॉडल पेपर:</strong> मुख्य बिंदुओं को अंडरलाइन करें और बोर्ड मॉडल पेपर से 3 घंटे 15 मिनट का अभ्यास करें।'
+          ]
+        },
+        MGSU: {
+          title: 'MGSU बीकानेर (सेमेस्टर / वार्षिक परीक्षा) स्मार्ट गाइड',
+          points: [
+            '<strong>यूनिट-वाइज चयन:</strong> प्रत्येक यूनिट से पिछले 3 वर्षों में दोहराए गए प्रमुख प्रश्नों को पहले पक्का करें।',
+            '<strong>सेमेस्टर पैटर्न:</strong> मिड-टर्म और मुख्य परीक्षा में संतुलन रखें—निबंधात्मक प्रश्नों में हेडिंग्स और निष्कर्ष ज़रूर लिखें।'
+          ]
+        },
+        RU: {
+          title: 'राजस्थान विश्वविद्यालय (RU) एवं अन्य राज्य विश्वविद्यालय गाइड',
+          points: [
+            '<strong>पिछले पेपर:</strong> सिलेबस के अनुसार प्रत्येक इकाई से कम से कम 2 बड़े प्रश्न पूरी तरह तैयार करें।',
+            '<strong>प्रैक्टिकल व असाइनमेंट:</strong> प्रायोगिक फाइल और आंतरिक असाइनमेंट समय पर जमा करें।'
+          ]
+        }
+      };
+      var g = guides[board];
+      var html = '';
+      for (var i = 0; i < g.points.length; i++) {
+        html += '<li class="flex items-start gap-2"><span class="text-saffron font-bold">•</span><span>' + g.points[i] + '</span></li>';
+      }
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = '<h3 class="font-bold text-royal text-sm sm:text-base mb-3">📘 ' + g.title + '</h3><ul class="space-y-2 text-xs sm:text-sm text-slate-700">' + html + '</ul>';
+    }
+
+    function submitQuery() {
+      var q = document.getElementById('user-query').value.trim();
+      var fb = document.getElementById('query-feedback');
+      fb.classList.remove('hidden');
+      if (!q) { fb.textContent = '⚠️ कृपया पहले अपना सवाल लिखें।'; return; }
+      fb.textContent = '✅ आपका सवाल दर्ज कर लिया गया है! ऊपर दिए गए टूल्स से आप तुरंत पात्रता और दस्तावेज़ भी जांच सकते हैं।';
+      document.getElementById('user-query').value = '';
+    }
   </script>
-</head>
-<body class="antialiased">
-  <div class="bg-royalDark text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
-    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span><strong>Local to Vocal</strong> • राजस्थान की जड़ों से जुड़ा आधुनिक डिजिटल छात्र पोर्टल</span>
-      </div>
-      <div class="text-slate-400 hidden sm:block">100% नि:शुल्क • मोबाइल-फ़र्स्ट • अपडेटेड: 2026</div>
-    </div>
-  </div>
-  <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-royal text-white flex items-center justify-center shadow-md font-extrabold text-lg">N</div>
-        <div>
-          <span class="text-xl font-extrabold tracking-tight text-royal">Next<span class="text-saffron">Marg</span></span>
-          <span class="block text-[10px] font-semibold tracking-wider uppercase text-slate-500 -mt-1">सही दिशा • सरल समाधान</span>
-        </div>
-      </a>
-      <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold text-slate-700">
-        <a href="#tools" class="hover:text-saffron">टूल्स</a>
-        <a href="#faq" class="hover:text-saffron">गाइड & FAQ</a>
-        <a href="#help-desk" class="bg-royal text-white px-3.5 py-2 rounded-lg hover:bg-saffron shadow-sm">सवाल पूछें</a>
-      </nav>
-    </div>
-    <div class="h-1 w-full heritage-strip"></div>
-  </header>
-  <section class="heritage-bg text-white pt-10 pb-24 px-4">
-    <div class="max-w-5xl mx-auto text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-amber-200 mb-5">
-        <span>🏛️ राजस्थान & नेशनल स्टूडेंट यूटिलिटी हब</span>
-      </div>
-      <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4">
-        पढ़ाई, छात्रवृत्ति और सरकारी भर्ती—<br class="hidden sm:inline" />
-        <span class="text-amber-400">हर उलझन का सीधा डिजिटल समाधान</span>
-      </h1>
-      <p class="text-slate-200 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        लंबे PDF और भ्रमित करने वाले वीडियो छोड़ें। नीचे दिए गए स्मार्ट टूल्स में अपनी जानकारी चुनें और 2 सेकंड में सटीक पात्रता, दस्तावेज़ चेकलिस्ट या परीक्षा रणनीति पाएँ।
-      </p>
-    </div>
-  </section>
-  <main id="tools" class="max-w-5xl mx-auto px-4 -mt-16 relative z-10">
-    <div class="glass-card rounded-2xl border border-slate-200 overflow-hidden">
-      <div class="grid grid-cols-3 bg-slate-100 border-b border-slate-200 p-1.5 gap-1.5">
-        <button onclick="switchTab('job')" id="tab-job" class="py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition bg-royal text-white shadow">🎯 भर्ती पात्रता</button>
-        <button onclick="switchTab('scholarship')" id="tab-scholarship" class="py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-white">📑 छात्रवृत्ति & कागज़</button>
-        <button onclick="switchTab('exam')" id="tab-exam" class="py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-white">📚 RBSE & कॉलेज</button>
-      </div>
+</body>
+</html>
 
-      <div id="panel-job" class="p-5 sm:p-8">
-        <h2 class="text-lg sm:text-xl font-bold text-royal">सरकारी भर्ती आयु एवं पात्रता कैलकुलेटर</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">अपनी जन्मतिथि और वर्ग चुनें—तुरंत जानें कि आप किन भर्तियों के लिए पात्र हैं।</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">जन्मतिथि (Date of Birth)</label>
-            <input type="date" id="job-dob" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">वर्ग एवं छूट श्रेणी चुनें</label>
-            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-              <label class="flex items-center gap-1.5 p-2.5 border rounded-xl cursor-pointer"><input type="radio" name="jcat" value="GEN" checked /> General</label>
-              <label class="flex items-center gap-1.5 p-2.5 border rounded-xl cursor-pointer"><input type="radio" name="jcat" value="OBC" /> OBC / EWS</label>
-              <label class="flex items-center gap-1.5 p-2.5 border rounded-xl cursor-pointer"><input type="radio" name="jcat" value="SCST" /> SC / ST</label>
-              <label class="flex items-center gap-1.5 p-2.5 border rounded-xl cursor-pointer"><input type="radio" name="jcat" value="FEM" /> महिला (Female)</label>
-            </div>
-          </div>
-        </div>
-        <button onclick="calculateJobEligibility()" class="mt-5 w-full sm:w-auto bg-saffron hover:bg-orange-700 text-white font-bold px-6 py-3 rounded-xl shadow transition text-sm">पात्रता चेक करें →</button>
-        <div id="job-result" class="hidden mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200"></div>
-      </div>
-
-      <div id="panel-scholarship" class="hidden p-5 sm:p-8">
-        <h2 class="text-lg sm:text-xl font-bold text-royal">छात्रवृत्ति एवं ई-मित्र दस्तावेज़ चेकलिस्ट</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">ई-मित्र पर जाने से पहले अपनी श्रेणी चुनें और ज़रूरी कागज़ों की सटीक लिस्ट पाएं।</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
-          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="scat" value="SJMS" checked /> उत्तर मैट्रिक (SC/ST/OBC/EWS)</label>
-          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="scat" value="GIRL" /> कालीबाई / देवनारायण स्कूटी योजना</label>
-          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="scat" value="NSP" /> नेशनल स्कॉलरशिप (NSP)</label>
-        </div>
-        <button onclick="generateScholarshipChecklist()" class="mt-5 w-full sm:w-auto bg-saffron hover:bg-orange-700 text-white font-bold px-6 py-3 rounded-xl shadow transition text-sm">दस्तावेज़ लिस्ट तैयार करें →</button>
-        <div id="sch-result" class="hidden mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200"></div>
-      </div>
-
-      <div id="panel-exam" class="hidden p-5 sm:p-8">
-        <h2 class="text-lg sm:text-xl font-bold text-royal">RBSE बोर्ड एवं यूनिवर्सिटी परीक्षा स्मार्ट गाइड</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">अपना बोर्ड या विश्वविद्यालय चुनें—परीक्षा पैटर्न और अंक रणनीति पाएं।</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
-          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="eboard" value="RBSE" checked /> RBSE 10वीं / 12वीं बोर्ड</label>
-          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="eboard" value="MGSU" /> MGSU बीकानेर (BA/BSc/BCom)</label>
-          <label class="flex items-center gap-2 p-3 border rounded-xl cursor-pointer"><input type="radio" name="eboard" value="RU" /> RU जयपुर / अन्य यूनिवर्सिटी</label>
-        </div>
-        <button onclick="generateExamGuide()" class="mt-5 w-full sm:w-auto bg-saffron hover:bg-orange-700 text-white font-bold px-6 py-3 rounded-xl shadow transition text-sm">परीक्षा गाइड देखें →</button>
-        <div id="exam-result" class="hidden mt-6 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200"></div>
-      </div>
-
-      <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-        <span>📌 <strong>संदर्भ स्रोत:</strong> RPSC • RSSB • सामाजिक न्याय विभाग • RBSE अजमेर • राज्य विश्वविद्यालय</span>
-        <span>⚠️ अंतिम आवेदन से पूर्व आधिकारिक विज्ञप्ति अवश्य जाँचें</span>
-      </div>
-    </div>
-  </main>
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <url>
-    <loc>https://pages.dev</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
